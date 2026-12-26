@@ -1,0 +1,216 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource/young-serif/400.css";
+@import "@fontsource-variable/karla/wght.css";
+@import "@fontsource/kalam/400.css";
+@import "@fontsource/kalam/700.css";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Day: blue ink on white graph paper, a yellow note, a pink correction. */
+:root,
+.paper {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #1d2a80;
+  --rule: #cfe0ee;
+  --pale: #e3eef8;
+  --sun: #ffd93b;
+  --pen: #d92560;
+  --highlight: #ffe26a;
+  --cover: #1d2f8f;
+  --muted: #d3e2f0;
+  --muted-foreground: #4a5592;
+  --border: #c3d5e6;
+  --input: #7f8cc4;
+  --ring: #d92560;
+  --primary: #1d2f8f;
+  --primary-foreground: #ffffff;
+  --secondary: #e3eef8;
+  --secondary-foreground: #1d2a80;
+  --accent: #e3eef8;
+  --accent-foreground: #1d2a80;
+  --destructive: #c01d50;
+  --popover: #ffffff;
+  --popover-foreground: #1d2a80;
+}
+:root {
+  --radius: 0.375rem;
+}
+
+/* Night: the same notebook with blue pages and a white pencil. */
+.dark {
+  color-scheme: dark;
+  --background: #17205c;
+  --foreground: #f1f5ff;
+  --rule: #2a3680;
+  --pale: #1e2970;
+  --sun: #f2c927;
+  --pen: #ff7ba3;
+  --highlight: #4d5bb8;
+  --cover: #101744;
+  --muted: #34418f;
+  --muted-foreground: #b9c5f0;
+  --border: #3a479a;
+  --input: #7886d6;
+  --ring: #ffd93b;
+  --primary: #ffd93b;
+  --primary-foreground: #17205c;
+  --secondary: #26327d;
+  --secondary-foreground: #f1f5ff;
+  --accent: #26327d;
+  --accent-foreground: #f1f5ff;
+  --destructive: #ff7ba3;
+  --popover: #17205c;
+  --popover-foreground: #f1f5ff;
+}
+
+@theme inline {
+  --font-serif: "Young Serif", Georgia, serif;
+  --font-sans: "Karla Variable", system-ui, sans-serif;
+  --font-hand: "Kalam", "Comic Sans MS", cursive;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-rule: var(--rule);
+  --color-pale: var(--pale);
+  --color-sun: var(--sun);
+  --color-pen: var(--pen);
+  --color-cover: var(--cover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background font-sans text-[1.125rem] leading-relaxed text-foreground antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--sun);
+    color: #1d2a80;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.125rem, 4.6vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+/* Graph paper. --cell is the size of one square. */
+@utility graph-paper {
+  --cell: 1rem;
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  @media (width >= 64rem) {
+    --cell: 1.5rem;
+  }
+}
+
+/* A paper note: lighter where it lifts, with a shadow under the raised corner. */
+.sticky-note {
+  isolation: isolate;
+}
+.sticky-note::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(200deg, transparent 70%, rgb(255 255 255 / 0.4) 88%, rgb(0 0 0 / 0.04) 100%),
+    linear-gradient(rgb(0 0 0 / 0.06), transparent 16%),
+    var(--note, #ffd93b);
+  border-bottom-left-radius: 2.4rem 0.5rem;
+  box-shadow: 0 1px 1px rgb(22 32 92 / 0.16);
+}
+.sticky-note::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  left: 0.3rem;
+  bottom: 0.7rem;
+  width: 70%;
+  height: 30%;
+  transform: rotate(-3.5deg);
+  transform-origin: left bottom;
+  box-shadow: 0 0.95rem 0.7rem rgb(22 32 92 / 0.42);
+}
+
+/* KaTeX scales with the text around it; long display lines scroll on phones. */
+.katex {
+  font-size: 1.1em;
+}
+.katex-html {
+  white-space: nowrap;
+}
+.katex-display {
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.35em;
+}
+
+/* Magic UI theme toggle: circular reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-magicui-theme-vt="active"]::view-transition-group(root) {
+  animation-duration: var(--magicui-theme-toggle-vt-duration);
+}
+html[data-magicui-theme-vt="active"]::view-transition-new(root) {
+  clip-path: var(--magicui-theme-vt-clip-from);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
